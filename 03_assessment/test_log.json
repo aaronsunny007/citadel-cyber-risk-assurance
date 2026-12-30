@@ -1,0 +1,56 @@
+[
+ [
+  "T01",
+  "Score boundaries",
+  "1x1=1 Low; 2x4=8 Moderate; 3x5=15 High; 4x4=16 Critical; 5x5=25 Critical",
+  "Live scoring rows below, including the band edges 4, 5, 9 and 10",
+  "9 of 9 rows match",
+  "PASS",
+  "None"
+ ],
+ [
+  "T02",
+  "Incomplete inputs",
+  "Blank or out-of-range likelihood gives Unrated, never zero",
+  "Entered blank, 0 and 6 for R01 in Excel, then restored it. Five live rows below repeat the check",
+  "Blank: Unrated; 0: Unrated; 6: Unrated. Live rows passing: 5 of 5",
+  "PASS",
+  "Pasting can bypass the 1-5 entry rule, so the formula also rejects bad values"
+ ],
+ [
+  "T03",
+  "Evidence integrity",
+  "All IDs resolve; duplicates are flagged; missing evidence is labelled",
+  "Live checks, then a duplicate risk ID and an unknown evidence ID were entered on purpose",
+  "All live checks pass. Duplicate flagged 2 rows; unknown evidence flagged 1 row. E17 is labelled Missing",
+  "PASS",
+  "E17 is still outstanding"
+ ],
+ [
+  "T04",
+  "Control assessment",
+  "Missing or unassessed is not counted as Evidenced; Not applicable leaves the denominator",
+  "Changed the status of C10, C22 and C23 one at a time and read the dashboard",
+  "Base 21.7%. C10 to Missing: 17.4%. C22 to Not assessed: 20.8%. C23 to Evidenced: 26.1%",
+  "PASS",
+  "C23 has not been assessed"
+ ],
+ [
+  "T05",
+  "Mitigation retest",
+  "Current score changes only when a simulated retest meets its criterion; both snapshots kept",
+  "Compared R01 and R07 retests, then lowered R01 without support",
+  "R01 failed its retest and stays at 16. R07 met it and moved from 12 to 8. The unsupported change was flagged (1)",
+  "PASS",
+  "R02 has no retest, so 8 is a target only"
+ ],
+ [
+  "T06",
+  "Report consistency",
+  "Dashboard and reports match the worksheets; risks and actions link to evidence and owners",
+  "Recomputed all 15 scores outside Excel. verify.py compares report and briefing figures",
+  "15 of 15 scores and bands match. Critical 3, high 8",
+  "PASS",
+  "The five-row manual spot-check by a second person has not been done"
+ ]
+]
